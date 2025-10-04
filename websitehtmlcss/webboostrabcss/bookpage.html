@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Barnes & Noble Nonfiction Mega Menu</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: 'Georgia', serif;
+      margin: 0;
+      background: #7bb9ce;
+    }
+    .navbar {
+      background: #fff;
+      border-bottom: 1px solid #e5e5e5;
+      padding: 16px 30px 0 30px;
+      display: flex;
+      flex-direction: column;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+    .brand {
+      font-weight: bold;
+      font-size: 1.6em;
+      letter-spacing: 2px;
+    }
+    .brand span {
+      color: #b59b5b;
+    }
+    .menu-row {
+      display: flex;
+      gap: 40px;
+      border-bottom: 1px solid #e5e5e5;
+      padding-bottom: 8px;
+      margin-bottom: 8px;
+    }
+    .menu-row a {
+      color: #222;
+      text-decoration: none;
+      font-size: 1.1em;
+      padding: 6px 10px;
+      border-bottom: 2px solid transparent;
+      transition: border 0.2s;
+    }
+    .menu-row a.active, .menu-row a:hover {
+      border-bottom: 2px solid #2565cb;
+      color: #b59b5b;
+    }
+
+    /* Mega menu styles */
+    .mega-menu {
+      display: flex;
+      background: #fff;
+      padding: 36px 40px 36px 24px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.10);
+      gap: 32px;
+      justify-content: flex-start;
+      align-items: flex-start;
+    }
+    .mega-col {
+      min-width: 210px;
+    }
+    .mega-col h4 {
+      font-size: 1em;
+      margin: 0 0 10px 0;
+      font-weight: bold;
+      color: #222;
+      letter-spacing: 0.02em;
+      border-bottom: 2px solid #2cafc9;
+      padding-bottom: 2px;
+    }
+    .mega-col ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .mega-col ul li {
+      margin-bottom: 6px;
+    }
+    .mega-col ul li a {
+      color: #222;
+      text-decoration: none;
+      font-size: 0.98em;
+      transition: color 0.15s;
+    }
+    .mega-col ul li a:hover {
+      color: #3a6ab6;
+    }
+
+    /* Promo box */
+    .promo-box {
+      background: #84b2cf;
+      width: 260px;
+      min-width: 180px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 30px 10px;
+      border-radius: 6px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+    .promo-box h3 {
+      font-size: 2em;
+      margin: 0 0 12px 0;
+      color: #1f2d3d;
+      line-height: 1.1;
+    }
+    .promo-box small {
+      color: #222;
+      font-size: 1em;
+      font-style: italic;
+      margin-bottom: 16px;
+      display: block;
+    }
+    .promo-box a {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 7px 22px;
+      background: #222;
+      color: #fff;
+      border-radius: 3px;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 1em;
+      transition: background 0.2s;
+    }
+    .promo-box a:hover {
+      background: #b59b5b;
+      color: #222;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .mega-menu {
+        flex-direction: column;
+        gap: 16px;
+        padding: 20px 8px;
+      }
+      .promo-box {
+        width: 100%;
+        margin-top: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="brand-row">
+      <div class="brand">BARNES <span>&</span> NOBLE</div>
+      <div>
+        <span style="font-size: 0.9em; color: #444;">MY ACCOUNT &nbsp; ♥ WISHLIST &nbsp; <span style="font-size:1.2em;">🛒</span></span>
+      </div>
+    </div>
+    <div class="menu-row">
+      <a href="#">Books</a>
+      <a href="#">Fiction</a>
+      <a class="active" href="#">Nonfiction</a>
+      <a href="#">eBooks</a>
+      <a href="#">Audiobooks</a>
+      <a href="#">Teens & YA</a>
+      <a href="#">Kids</a>
+      <a href="#">Toys & Games</a>
+      <a href="#">Stationery & Gifts</a>
+      <a href="#">Music & Movies</a>
+    </div>
+  </nav>
+
+  <div class="mega-menu">
+    <div class="mega-col">
+      <h4>★ BESTSELLERS</h4>
+      <ul>
+        <li><a href="#">Nonfiction Bestsellers</a></li>
+        <li><a href="#">B&N Bestsellers</a></li>
+        <li><a href="#">NY Times Bestsellers</a></li>
+        <li><a href="#">All Bestsellers</a></li>
+      </ul>
+      <h4 style="margin-top:24px;">SHOP NONFICTION</h4>
+      <ul>
+        <li><a href="#">Nonfiction New Releases</a></li>
+        <li><a href="#">Nonfiction Coming Soon</a></li>
+        <li><a href="#">Signed & Exclusive Books</a></li>
+      </ul>
+      <h4 style="margin-top:24px;">WE RECOMMEND</h4>
+      <ul>
+        <li><a href="#">B&N Monthly Picks</a></li>
+        <li><a href="#">Book Club Picks</a></li>
+        <li><a href="#">B&N Book of the Year</a></li>
+      </ul>
+    </div>
+    <div class="mega-col">
+      <h4>SUBJECTS (A-M)</h4>
+      <ul>
+        <li><a href="#">Activity & Game Books</a></li>
+        <li><a href="#">Art, Architecture & Photography</a></li>
+        <li><a href="#">Astrology & Tarot</a></li>
+        <li><a href="#">Bibles & Christian Living</a></li>
+        <li><a href="#">Biography</a></li>
+        <li><a href="#">Business Books</a></li>
+        <li><a href="#">Cookbooks, Food & Wine</a></li>
+        <li><a href="#">Crafts & Hobbies</a></li>
+        <li><a href="#">Current Affairs & Politics</a></li>
+        <li><a href="#">Diet, Health & Fitness</a></li>
+        <li><a href="#">History</a></li>
+        <li><a href="#">Home & Garden</a></li>
+        <li><a href="#">Humor</a></li>
+        <li><a href="#">Music, Film & Performing Arts</a></li>
+      </ul>
+    </div>
+    <div class="mega-col">
+      <h4>SUBJECTS (N-W)</h4>
+      <ul>
+        <li><a href="#">Nature</a></li>
+        <li><a href="#">New Age & Alternative Beliefs</a></li>
+        <li><a href="#">Philosophy</a></li>
+        <li><a href="#">Psychology</a></li>
+        <li><a href="#">Religion</a></li>
+        <li><a href="#">Role-Playing & Fantasy Games</a></li>
+        <li><a href="#">Science & Technology</a></li>
+        <li><a href="#">Self-Help & Relationships</a></li>
+        <li><a href="#">Social Sciences</a></li>
+        <li><a href="#">Sports</a></li>
+        <li><a href="#">Study Aids & Test Prep</a></li>
+        <li><a href="#">Travel</a></li>
+        <li><a href="#">True Crime</a></li>
+        <li><a href="#">Women's Studies</a></li>
+        <li><a href="#">See All Subjects &gt;</a></li>
+      </ul>
+    </div>
+    <div class="mega-col">
+      <h4>BROWSE</h4>
+      <ul>
+        <li><a href="#">Audiobooks</a></li>
+        <li><a href="#">Banned Books</a></li>
+        <li><a href="#">Best Books of the Year</a></li>
+        <li><a href="#">Black Voices</a></li>
+        <li><a href="#">Book Awards</a></li>
+        <li><a href="#">Boxed Sets</a></li>
+        <li><a href="#">Paperbacks Up to 25% Off</a></li>
+        <li><a href="#">Page & Screen</a></li>
+        <li><a href="#">Paperback Store</a></li>
+      </ul>
+    </div>
+    <div class="promo-box">
+      <h3>The Best Books<br>of 2025</h3>
+      <small>(So Far)</small>
+      <a href="#">SHOP NOW</a>
+    </div>
+  </div>
+</body>
+</html>

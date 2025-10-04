@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cake Shop Mean Mean</title>
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.3.1/dist/css/bootstrap.min.css" crossorigin="anonymous" />
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+      :root {
+        --baby-pink: #ffb6d5;
+        --pastel-pink: #ffe0ef;
+        --hot-pink: #ff66b2;
+        --light-purple: #b18a9a;
+        --sun-yellow: #ffe066;
+        --white: #fff;
+      }
+      body {
+        background: linear-gradient(135deg, var(--baby-pink), var(--pastel-pink) 70%);
+        font-family: 'Nunito', 'Comic Sans MS', cursive, sans-serif;
+      }
+      /* Navbar */
+      .navbar {
+        background: var(--white) !important;
+        border-bottom: 2px solid var(--hot-pink);
+      }
+      .navbar-brand {
+        color: var(--hot-pink) !important;
+        font-weight: bold;
+        font-size: 1.5rem;
+        letter-spacing: 1px;
+      }
+      .nav-link, .navbar-light .navbar-nav .nav-link {
+        color: var(--light-purple) !important;
+        font-weight: 600;
+      }
+      .nav-link:hover, .navbar-light .navbar-nav .nav-link.active {
+        color: var(--hot-pink) !important;
+        background: var(--pastel-pink);
+        border-radius: 6px;
+      }
+      .dropdown-menu {
+        background: var(--pastel-pink);
+        border-radius: 12px;
+        border: 1px solid var(--hot-pink);
+      }
+      .dropdown-item:hover {
+        background: var(--baby-pink);
+        color: var(--hot-pink);
+      }
+      /* Carousel */
+      .carousel-inner img {
+        border-radius: 24px;
+        box-shadow: 0 8px 38px rgba(255,102,178, 0.12);
+      }
+      .carousel-indicators li {
+        background-color: var(--hot-pink);
+      }
+      /* Cards */
+      .card {
+        border-radius: 20px !important;
+        border: 2px solid var(--hot-pink);
+        box-shadow: 0 4px 18px rgba(255,102,178,0.08);
+        background: var(--white);
+        transition: transform 0.2s;
+      }
+      .card:hover {
+        transform: translateY(-6px) scale(1.03);
+        box-shadow: 0 12px 38px rgba(255,102,178,0.14);
+        border-color: var(--sun-yellow);
+      }
+      .card-title {
+        color: var(--hot-pink);
+        font-weight: 700;
+        letter-spacing: 0.5px;
+      }
+      .card-img-top {
+        border-radius: 20px 20px 0 0 !important;
+        border-bottom: 2px solid var(--baby-pink);
+      }
+      .btn-primary, .btn-outline-pink {
+        background: var(--hot-pink);
+        border: none;
+        color: var(--white);
+        font-weight: 700;
+        border-radius: 12px;
+        box-shadow: 0 2px 12px rgba(255,182,213,0.08);
+        transition: background 0.2s, color 0.2s;
+      }
+      .btn-primary:hover, .btn-outline-pink:hover {
+        background: var(--sun-yellow);
+        color: var(--hot-pink);
+      }
+      .btn-danger {
+        border-radius: 12px;
+      }
+      /* Yellow card (special feature) */
+      .yellow-card {
+        background: linear-gradient(135deg, #fff7d0 60%, #ffe066 100%);
+        border-radius: 24px;
+        box-shadow: 0 6px 24px rgba(255,205,0,0.12);
+        min-height: 340px;
+        max-width: 340px;
+        margin: 20px auto;
+        padding: 2rem 1.5rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+      .yellow-card h2 {
+        color: #b08200;
+        font-weight: 800;
+        letter-spacing: 0.5px;
+      }
+      .yellow-link {
+        font-weight: 700;
+        color: #ffd600;
+        background: #b08200;
+        border-radius: 8px;
+        padding: 0.5rem 1.5rem;
+        text-decoration: none;
+        font-size: 1.08rem;
+        box-shadow: 0 2px 10px rgba(255, 205, 0, 0.06);
+        transition: background 0.2s, color 0.2s;
+        margin-top: auto;
+        display: inline-block;
+        border: none;
+      }
+      .yellow-link:hover, .yellow-link:focus {
+        background: #ffd600;
+        color: #b08200;
+        text-decoration: none;
+      }
+      /** Cute shadow for cards */
+      .shadow-cute {
+        box-shadow: 0 6px 28px rgba(255, 182, 213, 0.25);
+      }
+      /* Cute icons */
+      .fa-cake-candles, .fa-cart-shopping, .fa-mug-saucer {
+        color: var(--hot-pink);
+        font-size: 1.3em;
+        margin: 0 5px;
+      }
+      /* Footer */
+      footer {
+        background: linear-gradient(90deg, var(--baby-pink), var(--pastel-pink) 80%);
+        color: var(--hot-pink);
+        border-top: 3px solid var(--hot-pink);
+        font-weight: 600;
+      }
+      footer h5 {
+        color: var(--hot-pink);
+        font-weight: bold;
+        letter-spacing: 1px;
+      }
+      /* Pink border utility */
+      .border-pink {
+        border-color: var(--hot-pink) !important;
+      }
+      .btn-outline-pink {
+        border: 2px solid var(--hot-pink);
+        background: transparent;
+        color: var(--hot-pink);
+      }
+      .btn-outline-pink:hover {
+        background: var(--hot-pink);
+        color: var(--white);
+      }
+      /* Cute heading styles */
+      .drink, .conantner {
+        font-family: 'Comic Sans MS', 'Nunito', cursive, sans-serif;
+        color: var(--hot-pink);
+        font-weight: 700;
+        text-shadow: 0 2px 8px rgba(255,182,213,0.09);
+      }
+      /* Responsive tweaks */
+      @media (max-width: 768px) {
+        .carousel-inner img {
+          height: 220px !important;
+        }
+        .footer-cards .card { margin-bottom: 16px!important;}
+        .row.h- { flex-wrap: wrap; }
+      }
+      @media (max-width: 480px) {
+        .yellow-card {
+          max-width: 96vw;
+          padding: 1.2rem 0.8rem;
+        }
+        .card {
+          margin-bottom: 16px;
+        }
+        .footer-cards .card { margin-bottom: 16px!important;}
+        .drink, .conantner {
+          font-size: 1.2rem !important;
+        }
+      }
+      /* Cute map card */
+      .map iframe { border-radius: 15px; border: 2px solid var(--hot-pink);}
+      /* Misc */
+      .fw-bold { font-weight: bold; }
+      .text-pink { color: var(--hot-pink)!important; }
+      /* Fix height on "card" for food/drink/ice cream summary list */
+      .card[style*="height: 0px"] { height: 50px !important;}
+    </style>
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light">
+      <a class="navbar-brand" href="#"><i class="fa-solid fa-cake-candles"></i> Cake Shop Mean Mean</a>
+      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent"
+        aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav mr-auto">
+          <li class="nav-item active">
+            <a class="nav-link" href="#">About <span class="sr-only">(current)</span></a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="../learnig.html/findstroy.html">Find a Store</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="../learnig.html/bolg.html">Blog</a>
+          </li>
+           <li class="nav-item">
+            <a class="nav-link" href="../learnig.html/Oder.html">Oder</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="../learnig.html/Franchise.html">Franchise</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="../learnig.html/name.html">Contact</a>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown"
+              aria-haspopup="true" aria-expanded="false">Cakes</a>
+            <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+              <a class="dropdown-item" href="#">Drink</a>
+              <a class="dropdown-item" href="#">Kids Cakes</a>
+              <a class="dropdown-item" href="#">Tier Cakes</a>
+              <a class="dropdown-item" href="#">Photo Cakes</a>
+              <a class="dropdown-item" href="#">Sprinkle & Cake</a>
+              <a class="dropdown-item" href="#">Say Hello to Mango</a>
+              <a class="dropdown-item" href="#">Order Cream Cake</a>
+              <a class="dropdown-item" href="#">Forever Cupcake</a>
+              <a class="dropdown-item" href="#">Dubie Kunakie</a>
+              <div class="dropdown-divider"></div>
+              <a class="dropdown-item" href="#">Something Else Here</a>
+            </div>
+          </li>
+        </ul>
+        <form class="form-inline my-2 my-lg-0">
+          <input class="form-control mr-sm-2" type="search" placeholder="Search" aria-label="Search" />
+          <button class="btn btn-outline-pink my-2 my-sm-0" type="submit">
+            Search
+          </button>
+          <span class="nav-icon d-flex text-secondary ml-3">
+            <i class="fa-solid fa-mug-saucer"></i>
+            <i class="fa-solid fa-cake-candles"></i>
+            <i class="fa-solid fa-cart-shopping"></i>
+          </span>
+        </form>
+      </div>
+    </nav>
+    <!-- Carousel -->
+    <main>
+      <div id="carouselExampleIndicators" class="carousel slide mb-4" data-ride="carousel">
+        <ol class="carousel-indicators">
+          <li data-target="#carouselExampleIndicators" data-slide-to="0" class="active"></li>
+          <li data-target="#carouselExampleIndicators" data-slide-to="1"></li>
+          <li data-target="#carouselExampleIndicators" data-slide-to="2"></li>
+        </ol>
+        <div class="carousel-inner">
+          <div class="carousel-item active">
+            <img src="https://t4.ftcdn.net/jpg/08/59/76/37/360_F_859763791_IgLdM2DNxsT1XCTdvZqYIWVTLVqKw2xD.jpg"
+              style="object-fit: cover; height: 400px" class="d-block w-100" alt="Cake 1" />
+          </div>
+          <div class="carousel-item">
+            <img src="https://rufil.in/image/Milk%20mobile.jpg"
+              style="object-fit: cover; height: 400px" class="d-block w-100" alt="Cake 2" />
+          </div>
+          <div class="carousel-item">
+            <img src="https://www.osfhealthcare.org/blog/wp-content/uploads/2024/04/milkalternatives3-scaled.jpg"
+              style="object-fit: cover; height: 400px" class="d-block w-100" alt="Cake 3" />
+          </div>
+        </div>
+        <a class="carousel-control-prev" href="#carouselExampleIndicators" role="button" data-slide="prev">
+          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+          <span class="sr-only">Previous</span>
+        </a>
+        <a class="carousel-control-next" href="#carouselExampleIndicators" role="button" data-slide="next">
+          <span class="carousel-control-next-icon" aria-hidden="true"></span>
+          <span class="sr-only">Next</span>
+        </a>
+      </div>
+    </main>
+    <!-- Featured Cakes -->
+    <div class="container footer-cards">
+      <div class="row">
+        <div class="col-md-3 col-12">
+          <div class="card shadow-cute mb-4">
+            <img src="https://5.imimg.com/data5/SELLER/Default/2024/2/384829457/PO/XJ/FV/144303146/strawberry-cake-500x500.jpg"
+              style="object-fit: cover; height: 200px" class="card-img-top" alt="Strawberry Cake" />
+            <div class="card-body">
+              <h5 class="card-title">Cake Dani</h5>
+              <p class="card-text text-secondary">
+                A delicious strawberry cake for every occasion.
+              </p>
+              <a href="#" class="btn btn-primary">Buy</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3 col-12">
+          <div class="card shadow-cute mb-4">
+            <img src="https://www.bakesbyher.com.au/cdn/shop/files/25FDEA9D-00A1-4B7E-A2F1-C678C359ED78.jpg?v=1721104012&width=823"
+              style="object-fit: cover; height: 200px" class="card-img-top" alt="Cake Hong" />
+            <div class="card-body">
+              <h5 class="card-title">Cake Hong</h5>
+              <p class="card-text">
+                Beautifully decorated cake perfect for celebrations.
+              </p>
+              <a href="#" class="btn btn-primary">Buy</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3 col-12">
+          <div class="card shadow-cute mb-4">
+            <img src="https://www.bakesbyher.com.au/cdn/shop/files/IMG_6613.jpg?v=1721104168&width=823"
+              style="object-fit: cover; height: 200px" class="card-img-top" alt="Card anua" />
+            <div class="card-body">
+              <h5 class="card-title">Card anua</h5>
+              <p class="card-text">Classic cake for your sweet cravings.</p>
+              <a href="#" class="btn btn-primary">Buy</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3 col-12">
+          <div class="card shadow-cute mb-4">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSS3-0KipCOKQNoZTd2TYitM_PnDMWS6QfBCg&s"
+              style="object-fit: cover; height: 200px" class="card-img-top" alt="Cake Usaka" />
+            <div class="card-body">
+              <h5 class="card-title">Cake Usaka</h5>
+              <p class="card-text">
+                Try our signature Cake Usaka for a unique taste.
+              </p>
+              <a href="#" class="btn btn-primary">Buy</a>
+              <i class="fa-solid fa-cart-shopping ml-2"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <br />
+    <!-- Cute Footer -->
+    <footer class="text-center py-4">
+      <p>&copy; 2025 Monistore. All rights reserved.</p>
+      <div class="container">
+        <div class="row">
+          <div class="col-md-3">
+            <i class="fas fa-truck fa-2x"></i>
+            <h5>FREE DELIVERY</h5>
+            <p class="text-black">Dolor sit amet lorem ipsum consectetur adipi elit.</p>
+          </div>
+          <div class="col-md-3">
+            <i class="fas fa-user-shield fa-2x"></i>
+            <h5>QUALITY GUARANTEE</h5>
+            <p class="text-black">Consectetur adipisci elit lorem ipsum dolor sit amet.</p>
+          </div>
+          <div class="col-md-3">
+            <i class="fas fa-tags fa-2x"></i>
+            <h5>DAILY OFFERS</h5>
+            <p class="text-black">Amet consectetur adipi elit lorem ipsum dolor sit.</p>
+          </div>
+          <div class="col-md-3">
+            <i class="fas fa-lock fa-2x"></i>
+            <h5>100% SECURE PAYMENT</h5>
+            <p class="text-black">Rem ipsum dolor sit amet, consectetur adipi elit.</p>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <!-- Why Trust Us Section -->
+    <div class="row g-0 bg-light position-relative d-flex justify-content-center align-items-center py-4" style="background-color: #b18a9a;">
+      <div class="col-md-6 mb-md-0 p-md-4">
+        <iframe width="100%" height="350" src="https://www.youtube.com/embed/Db_d-xbBMIQ?si=mPOurk_VsPMlCXPV"
+          title="YouTube video player" frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+      <div class="card bg-light border-0 ml-md-4" style="background-color: pink; max-width: 650px; min-width: 220px;">
+        <div class="card-body" style="background-color: #b18a9a;">
+          <h2 class="card-title">Why trust us</h2>
+          <p class="card-text fst-italic text-da">
+            Many of us are foodies on the Wanderlog team, so naturally we’re
+            always on the hunt to eat at the most popular spots anytime we
+            travel somewhere new. With favorites like Eric Kayser Boeung Keng
+            Kang, Glow Cakes - Phnom Penh, and Crumbs Homemade Cakes and more,
+            get ready to experience the best flavors around Phnom Penh.
+          </p>
+          <div class="d-grid gap-5 d-md-flex justify-content-md-end">
+            <button class="btn btn-primary me-md-2" type="button">Sign in</button>
+            <button class="btn btn-danger me-md-2" type="button">Cancel</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Drink Section -->
+    <div class="container my-4">
+      <div class="drink text-center mb-3" style="font-size: 2em;">Can you order a drink for you?</div>
+      <div class="container py-4 bg-white rounded shadow-cute">
+        <div class="row g-4">
+          <div class="col-6 col-sm-4 col-lg-2 mb-3">
+            <div class="card h-100 shadow-cute">
+              <div class="card-body text-center">
+                <h5 class="card-title">Drink Tea</h5>
+                <img src="https://selfiefamily.com/wp-content/uploads/2021/03/Blue-Curacao-Mojito.jpg" class="rounded mb-2" style="height: 90px; width: 90px;">
+                <p class="card-text text-pink font-weight-bold">1 $</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-sm-4 col-lg-2 mb-3">
+            <div class="card h-100 shadow-cute">
+              <div class="card-body text-center">
+                <h5 class="card-title">Drink Tea</h5>
+                <img src="https://c8.alamy.com/comp/2CH6AEW/glass-of-tasty-blue-mojito-cocktail-on-white-background-2CH6AEW.jpg" class="rounded mb-2" style="height: 90px; width: 90px;">
+                <p class="card-text text-pink font-weight-bold">2 $</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-sm-4 col-lg-2 mb-3">
+            <div class="card h-100 shadow-cute">
+              <div class="card-body text-center">
+                <h5 class="card-title">Drink Coffee</h5>
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTwN4tKYvUwbUZZZWp9C4XriRCM4nZ7Y8AcVQ&s" class="rounded mb-2" style="height: 90px; width: 90px;">
+                <p class="card-text text-pink font-weight-bold">3 $</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-sm-4 col-lg-2 mb-3">
+            <div class="card h-100 shadow-cute">
+              <div class="card-body text-center">
+                <h5 class="card-title">Drink Tea</h5>
+                <img src="https://www.crowdedkitchen.com/wp-content/uploads/2020/08/matcha-mojito.jpg" class="rounded mb-2" style="height: 90px; width: 90px;">
+                <p class="card-text text-pink font-weight-bold">1 $</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-sm-4 col-lg-2 mb-3">
+            <div class="card h-100 shadow-cute">
+              <div class="card-body text-center">
+                <h5 class="card-title">Americano</h5>
+                <img src="https://www.liquor.com/thmb/0zPi6PlxlFNpyhzbqVwU8LKG7og=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/americano-720x720-primary-49c598b03d2348c0822239979b73883c.jpg" class="rounded mb-2" style="height: 90px; width: 90px;">
+                <p class="card-text text-pink font-weight-bold">2 $</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-sm-4 col-lg-2 mb-3">
+            <div class="card h-100 shadow-cute">
+              <div class="card-body text-center">
+                <h5 class="card-title">Summer Cocktail</h5>
+                <img src="https://static.vecteezy.com/system/resources/previews/046/680/388/non_2x/colorful-and-refreshing-iced-summer-cocktail-drink-png.png" class="rounded mb-2" style="height: 90px; width: 90px;">
+                <p class="card-text text-pink font-weight-bold">2 $</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Drink for vison 2 -->
+       <div class="container my-4">
+      <div class="drink text-center mb-3" style="font-size: 2em;">Other not sweet </div>
+      <div class="container py-4 bg-white rounded shadow-cute">
+        <div class="row g-4">
+          <div class="col-6 col-sm-4 col-lg-2 mb-3">
+            <div class="card h-100 shadow-cute">
+              <div class="card-body text-center">
+                <h5 class="card-title">Drink Tea</h5>
+                  <img src="https://www.acouplecooks.com/wp-content/uploads/2021/07/Malibu-Bay-Breeze-007.jpg" class="rounded mb-2" style="height: 90px; width: 90px;">
+                <p class="card-text text-pink font-weight-bold">1 $</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-sm-4 col-lg-2 mb-3">
+            <div class="card h-100 shadow-cute">
+              <div class="card-body text-center">
+                <h5 class="card-title">Drink Tea</h5>
+                  <img src="https://i0.wp.com/baketotheroots.de/wp-content/uploads/2023/06/SQ_230607_Starbucks-Pink-Drink-Copycat.jpg?fit=1200%2C1200&ssl=1" class="rounded mb-2" style="height: 90px; width: 90px;">
+                <p class="card-text text-pink font-weight-bold">2 $</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-sm-4 col-lg-2 mb-3">
+            <div class="card h-100 shadow-cute">
+              <div class="card-body text-center">
+                <h5 class="card-title">Drink Coffee</h5>
+                  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTMbPjvaxp3RbDBZeCHD_ZjNVoFFB-OMFKDAF02f-CNicLqd0p5xuiUwl2skoG6IHVPyKQ&usqp=CAU" class="rounded mb-2" style="height: 90px; width: 90px;">
+                <p class="card-text text-pink font-weight-bold">3 $</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-sm-4 col-lg-2 mb-3">
+            <div class="card h-100 shadow-cute">
+              <div class="card-body text-center">
+                <h5 class="card-title">Drink Tea</h5>
+                  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRnfxveHNCtfg8DFxQtmVAB3lHLvdz-MFayAjanW8NiGYyjKE3ZrqWSrdKMe9axFxRDpUk&usqp=CAU" class="rounded mb-2" style="height: 90px; width: 90px;">
+                <p class="card-text text-pink font-weight-bold">1 $</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-sm-4 col-lg-2 mb-3">
+            <div class="card h-100 shadow-cute">
+              <div class="card-body text-center">
+                <h5 class="card-title">Americano</h5>
+                  <img src="https://www.sugarandsoul.co/wp-content/uploads/2022/05/blue-lagoon-drink-10.jpg" class="rounded mb-2" style="height: 90px; width: 90px;">
+                <p class="card-text text-pink font-weight-bold">2 $</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-sm-4 col-lg-2 mb-3">
+            <div class="card h-100 shadow-cute">
+              <div class="card-body text-center">
+                <h5 class="card-title">Summer Cocktail</h5>
+                  <img src="https://hips.hearstapps.com/hmg-prod/images/dark-and-stormy-1594302243.png?crop=1xw:1xh;center,top&resize=980:*" class="rounded mb-2" style="height: 90px; width: 90px;">
+                <p class="card-text text-pink font-weight-bold">2 $</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      <div class="container my-4">
+      <div class="drink text-center mb-3" style="font-size: 2em;">Can you order a drink for you?</div>
+      <div class="container py-4 bg-white rounded shadow-cute">
+        <div class="row g-4">
+          <div class="col-6 col-sm-4 col-lg-2 mb-3">
+            <div class="card h-100 shadow-cute">
+              <div class="card-body text-center">
+                <h5 class="card-title">Drink Tea</h5>
+                <img src="https://livpure.com/cdn/shop/articles/List-of-Factors-to-Take-Into-Account-When-Buying-a-Water-Purifier-1_b86a5210-43a6-4b66-b608-6792fede4d3a-163194.png?v=1726726253&width=1100" class="rounded mb-2" style="height: 90px; width: 90px;">
+                <p class="card-text text-pink font-weight-bold">1 $</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-sm-4 col-lg-2 mb-3">
+            <div class="card h-100 shadow-cute">
+              <div class="card-body text-center">
+                <h5 class="card-title">Drink Tea</h5>
+                  <img src="https://whitewaternow.com/wp-content/uploads/2016/04/drink-more-water-tips-healthy-living.jpg" class="rounded mb-2" style="height: 90px; width: 90px;">
+                <p class="card-text text-pink font-weight-bold">2 $</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-sm-4 col-lg-2 mb-3">
+            <div class="card h-100 shadow-cute">
+              <div class="card-body text-center">
+                <h5 class="card-title">Drink Coffee</h5>
+                  <img src="https://www.acouplecooks.com/wp-content/uploads/2021/07/Malibu-Bay-Breeze-007.jpg" class="rounded mb-2" style="height: 90px; width: 90px;">
+                <p class="card-text text-pink font-weight-bold">3 $</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-sm-4 col-lg-2 mb-3">
+            <div class="card h-100 shadow-cute">
+              <div class="card-body text-center">
+                <h5 class="card-title">Drink Tea</h5>
+                  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR5gsRakvVG5dbrusMHzVTsoZ0Rnf4F7a-MdPWHnVmH-7d31cevOJ4KoM364zUmqq3J5Rc&usqp=CAU" class="rounded mb-2" style="height: 90px; width: 90px;">
+                <p class="card-text text-pink font-weight-bold">1 $</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-sm-4 col-lg-2 mb-3">
+            <div class="card h-100 shadow-cute">
+              <div class="card-body text-center">
+                <h5 class="card-title">Americano</h5>
+                  <img src="https://hips.hearstapps.com/hmg-prod/images/dark-and-stormy-1594302243.png?crop=1xw:1xh;center,top&resize=980:*" class="rounded mb-2" style="height: 90px; width: 90px;">
+                <p class="card-text text-pink font-weight-bold">2 $</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-sm-4 col-lg-2 mb-3">
+            <div class="card h-100 shadow-cute">
+              <div class="card-body text-center">
+                <h5 class="card-title">Summer Cocktail</h5>
+                  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRnfxveHNCtfg8DFxQtmVAB3lHLvdz-MFayAjanW8NiGYyjKE3ZrqWSrdKMe9axFxRDpUk&usqp=CAU" class="rounded mb-2" style="height: 90px; width: 90px;">
+                <p class="card-text text-pink font-weight-bold">2 $</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      <!-- Drink+Food summary row -->
+      <div class="d-flex flex-wrap justify-content-center align-items-center my-4">
+        <iframe width="320" height="180" src="https://www.youtube.com/embed/cZz_Xb-YLG4?si=ZtojHloDBWk5vP6j"
+          title="YouTube video player" frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin" allowfullscreen class="mr-3 mb-3"></iframe>
+        <div>
+          <div class="conantner text-danger mb-3" style="font-size: 1.8em;"><b>Let's drink with me</b></div>
+          <div class="d-flex flex-wrap">
+            <div class="card shadow-cute p-2 mr-2 mb-2" style="width: 11.5rem;">
+              <p class="mb-0 fw-bold text-black">Cake cute 🍿🍩🍰 — <span class="text-success">$8</span></p>
+            </div>
+            <div class="card shadow-cute p-2 mr-2 mb-2" style="width: 11.5rem;">
+              <p class="mb-0 fw-bold text-black">Ice-cream 🍿 — <span class="text-success">$10</span></p>
+            </div>
+            <div class="card shadow-cute p-2 mr-2 mb-2" style="width: 11.5rem;">
+              <p class="mb-0 fw-bold text-black">Drink ☕🍵🧃🥛 — <span class="text-success">$4</span></p>
+            </div>
+            <div class="card shadow-cute p-2 mr-2 mb-2" style="width: 11.5rem;">
+              <p class="mb-0 fw-bold text-black">Food fresh 🍔🌭🍮 — <span class="text-success">$9</span></p>
+            </div>
+            <div class="card shadow-cute p-2 mb-2" style="width: 11.5rem;">
+              <p class="mb-0 fw-bold text-black">Khmer food 🍛🍜 — <span class="text-success">$5</span></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Find location for shop -->
+    <div class="container my-4">
+      <div class="d-flex justify-content-center">
+        <div class="card border-2 border-pink shadow-cute" style="width: 100%; max-width: 900px; min-width: 220px; background-color: #b18a9a;">
+          <h5 class="card-header text-white" style="background-color: #ff66b2;">Featured</h5>
+          <div class="card-body">
+            <h5 class="card-title text-pink">Special title treatment</h5>
+            <p class="card-text">With supporting text below as a natural lead-in to additional content.</p>
+            <a href="https://www.farmersgirlkitchen.co.uk/chocolate-button-cake/" class="btn btn-outline-pink">Go somewhere</a>
+            <div class="map mt-3" style="height: 250px; width: 100%;">
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3622.984144137849!2d90.39002507486282!3d24.761732777993842!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x37564edf8b5eb745%3A0xd93efac1449e6b50!2s75%20College%20Rd%2C%20Mymensingh%2C%20Bangladesh!5e0!3m2!1sen!2skh!4v1749530583816!5m2!1sen!2skh"
+                width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Cute summary cards -->
+    <div class="d-flex flex-wrap justify-content-center" style="margin-top: 20px; padding: 0 10px; gap: 10px;">
+      <div class="card mb-3 shadow-cute" style="max-width: 14rem; border: 2px solid var(--hot-pink);">
+        <div class="card-header bg-transparent border-bottom text-pink" style="border-color: var(--hot-pink);">Header</div>
+        <div class="card-body text-black fw-bold">
+          <h5 class="card-title">Cake 🥞🎂</h5>
+          <p class="card-text">
+            Cakes are a baked dessert made from flour, sugar, and other ingredients, often served on special occasions.
+          </p>
+        </div>
+        <div class="card-footer bg-transparent border-top text-pink" style="border-color: var(--hot-pink);">Footer</div>
+      </div>
+      <div class="card mb-3 shadow-cute" style="max-width: 14rem; border: 2px solid var(--hot-pink);">
+        <div class="card-header bg-transparent border-bottom text-pink" style="border-color: var(--hot-pink);">Header</div>
+        <div class="card-body text-black fw-bold">
+          <h5 class="card-title">Drinks 🍵☕🥛</h5>
+          <p class="card-text">
+            DINK, short for "Dual Income, No Kids," refers to a lifestyle where a couple, typically both working, chooses not to have children.
+          </p>
+        </div>
+        <div class="card-footer bg-transparent border-top text-pink" style="border-color: var(--hot-pink);">Footer</div>
+      </div>
+      <div class="card mb-3 shadow-cute" style="max-width: 14rem; border: 2px solid var(--hot-pink);">
+        <div class="card-header bg-transparent border-bottom text-pink" style="border-color: var(--hot-pink);">Header</div>
+        <div class="card-body text-black fw-bold">
+          <h5 class="card-title">Success card title</h5>
+          <p class="card-text">
+            Some quick example text to build on the card title and make up the bulk of the card's content.
+          </p>
+        </div>
+        <div class="card-footer bg-transparent border-top text-pink" style="border-color: var(--hot-pink);">Footer</div>
+      </div>
+      <div class="card mb-3 shadow-cute" style="max-width: 14rem; border: 2px solid var(--hot-pink);">
+        <div class="card-header bg-transparent border-bottom text-pink" style="border-color: var(--hot-pink);">Header</div>
+        <div class="card-body text-black fw-bold">
+          <h5 class="card-title">Success card title</h5>
+          <p class="card-text">
+            Some quick example text to build on the card title and make up the bulk of the card's content.
+          </p>
+        </div>
+        <div class="card-footer bg-transparent border-top text-pink" style="border-color: var(--hot-pink);">Footer</div>
+      </div>
+    </div>
+<div class="container py-5 bg-dark text-white">
+  <div id="cardCarousel" class="carousel slide" data-bs-ride="carousel">
+    <div class="carousel-inner">
+      <!-- Slide 1 -->
+      <div class="carousel-item active">
+        <div class="row gap-3 justify-content-center">
+          <div class="card" style="width: 18rem;">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRFcNcm5rPVKBXgSEmNH6eWAGHu5h2MH4k5d2QW6N0w3P3--YtJYfA08HHgLKb8eh_IFY4&usqp=CAU" class="card-img-top" alt="Cake">
+            <div class="card-body">
+              <p class="card-text">Delicious Chocolate Cake</p>
+            </div>
+          </div>
+          <div class="card" style="width: 18rem;">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSE8rOzukZsp4kwYpKP6yDbq3bmxyHk0ohVMo_mttkk8dA8_OFLJ51UwSzsQsi6_Lpy5vI&usqp=CAU" class="card-img-top" alt="Drink">
+            <div class="card-body">
+              <p class="card-text">Strawberry Milkshake</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 2 -->
+      <div class="carousel-item">
+        <div class="row gap-3 justify-content-center">
+          <div class="card" style="width: 18rem;">
+            <img src="https://www.shutterstock.com/image-photo/closeup-fried-kale-pork-on-260nw-2475342877.jpg" class="card-img-top" alt="Food">
+            <div class="card-body">
+              <p class="card-text">Tasty Spaghetti Plate</p>
+            </div>
+          </div>
+          <div class="card" style="width: 18rem;">
+            <img src="https://www.shutterstock.com/image-photo/closeup-fried-kale-pork-on-260nw-2475342877.jpg" class="card-img-top" alt="Drink">
+            <div class="card-body">
+              <p class="card-text">Cold Lemonade</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Slide 3 -->
+      <div class="carousel-item">
+        <div class="row gap-3 justify-content-center">
+          <div class="card" style="width: 18rem;">
+            <img src="https://c8.alamy.com/comp/2K456J4/cambodian-stye-khmer-pancakes-with-chocolate-that-tourists-and-locals-eat-in-siem-reap-2K456J4.jpg" class="card-img-top" alt="Cake">
+            <div class="card-body">
+              <p class="card-text">Vanilla Cupcake</p>
+            </div>
+          </div>
+          <div class="card" style="width: 18rem;">
+            <img src="https://c8.alamy.com/comp/2K456J4/cambodian-stye-khmer-pancakes-with-chocolate-that-tourists-and-locals-eat-in-siem-reap-2K456J4.jpg" class="card-img-top" alt="Food">
+            <div class="card-body">
+              <p class="card-text">Burger & Fries Combo</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Navigation buttons -->
+    <button class="carousel-control-prev" type="button" data-bs-target="#cardCarousel" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon bg-dark rounded-circle" aria-hidden="true"></span>
+      <span class="visually-hidden">Previous</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#cardCarousel" data-bs-slide="next">
+      <span class="carousel-control-next-icon bg-dark rounded-circle" aria-hidden="true"></span>
+      <span class="visually-hidden">Next</span>
+    </button>
+  </div>
+</div>
+<body class="bg-dark">
+<div class="container  text-black py- my-4 rounded" style="max-width: 1000px;">
+  <div class="d-flex flex-wrap justify-content-center gap-4">
+<h3>free food</h3>
+<img src="data:image/png;base64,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"style ="width=300px;height:70px">
+    <!-- Card 1 -->
+    <div class="card m-2" style="width: 12rem;">
+      <img src="https://www.shutterstock.com/image-photo/noodle-fried-khmer-wedding-food-260nw-389167486.jpg" class="card-img-top" alt="Khmer Food">
+      <div class="card-body">
+        <h5 class="card-title text-black">10$</h5>
+        <p class="card-text text-black">Enjoy our best Khmer wedding fried noodles!</p>
+      </div>
+      <ul class="list-group list-group-flush">
+        <li class="list-group-item text-pink">Small</li>
+        <li class="list-group-item text-pink">Medium</li>
+        <li class="list-group-item text-pink">Big</li>
+      </ul>
+      <div class="card-body">
+        <a href="#" class="card-link text-black">Order</a>
+        <a href="#" class="card-link text-black">More Info</a>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="card m-2" style="width: 12rem;">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQwXrkcVoFQMOEYJFaLLeJUBIgX9_5ORn_x1g&s" class="card-img-top" alt="Khmer Food">
+      <div class="card-body">
+        <h5 class="card-title text-black">10$</h5>
+        <p class="card-text text-black">Crispy and flavorful noodle dish.</p>
+      </div>
+      <ul class="list-group list-group-flush">
+        <li class="list-group-item text-pink">Small</li>
+        <li class="list-group-item text-pink">Medium</li>
+        <li class="list-group-item text-pink">Big</li>
+      </ul>
+      <div class="card-body">
+        <a href="#" class="card-link text-black">Order</a>
+        <a href="#" class="card-link text-black">More Info</a>
+      </div>
+    </div>
+    <!-- Card 3 -->
+    <div class="card m-2" style="width: 12rem;">
+      <img src="https://images.pexels.com/photos/376464/pexels-photo-376464.jpeg?auto=compress&cs=tinysrgb&dpr=1&w=500" class="card-img-top" alt="Khmer Food">
+      <div class="card-body">
+        <h5 class="card-title text-black">10$</h5>
+        <p class="card-text text-black">Tasty traditional Cambodian dish.</p>
+      </div>
+      <ul class="list-group list-group-flush">
+        <li class="list-group-item text-pink">Small</li>
+        <li class="list-group-item text-pink">Medium</li>
+        <li class="list-group-item text-pink">Big</li>
+      </ul>
+      <div class="card-body">
+        <a href="#" class="card-link text-black">Order</a>
+        <a href="#" class="card-link text-black">More Info</a>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Hero Section -->
+  <div class="container py-5 text-center">
+    <h1 class="display-4 fw-bold text-danger">Welcome to Pink & Black Website</h1>
+    <p class="lead mb-4">Bootstrap only. No custom CSS. Pink (danger) and black theme.</p>
+    <button class="btn btn-danger btn-lg me-2">Pink Button</button>
+    <button class="btn btn-dark btn-lg">Black Button</button>
+  </div>
+  <!-- Food Section -->
+  <div class="container pb-5">
+    <h2 class="fw-bold text-center mb-4 text-danger">Popular Food Items</h2>
+    <div class="row g-4 justify-content-center">
+      <!-- CARD 1 -->
+      <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+        <div class="card h-100 shadow-sm border-danger">
+          <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=400&q=80" class="card-img-top" alt="Spaghetti">
+          <div class="card-body">
+            <h5 class="card-title text-danger">Spaghetti Meatballs</h5>
+            <p class="card-text">Classic Italian pasta with rich tomato sauce and juicy meatballs.</p>
+            <span class="badge bg-danger">50% off</span>
+          </div>
+          <div class="card-footer d-flex justify-content-between align-items-center">
+            <span class="fw-bold text-danger">$6.99</span>
+            <button class="btn btn-danger btn-sm order-btn" data-food="Spaghetti Meatballs">Order</button>
+          </div>
+        </div>
+      </div>
+      <!-- CARD 2 -->
+      <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+        <div class="card h-100 shadow-sm border-danger">
+          <img src="https://media.eventective.com/2076568_md.jpg" class="card-img-top" alt="Sushi">
+          <div class="card-body">
+            <h5 class="card-title text-danger">Sushi Platter</h5>
+            <p class="card-text">Fresh sushi rolls with salmon, tuna, and avocado.</p>
+            <span class="badge bg-danger">30% off</span>
+          </div>
+          <div class="card-footer d-flex justify-content-between align-items-center">
+            <span class="fw-bold text-danger">$9.99</span>
+            <button class="btn btn-danger btn-sm order-btn" data-food="Sushi Platter">Order</button>
+          </div>
+        </div>
+      </div>
+      <!-- CARD 3 -->
+      <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+        <div class="card h-100 shadow-sm border-danger">
+          <img src="https://images.bridebook.com/weddingsuppliers/catering/bb7XpKyWV8/Caramelisedredonionandbrietart.jpg?auto=format%2Ccompress&ch=DPR%2CSave-Data&cs=srgb&dpr=2&crop=faces&fit=crop&w=400&h=286" class="card-img-top" alt="Burger">
+          <div class="card-body">
+            <h5 class="card-title text-danger">Cheese Burger</h5>
+            <p class="card-text">Juicy beef burger with cheddar cheese and fresh veggies.</p>
+            <span class="badge bg-danger">20% off</span>
+          </div>
+          <div class="card-footer d-flex justify-content-between align-items-center">
+            <span class="fw-bold text-danger">$7.49</span>
+            <button class="btn btn-danger btn-sm order-btn" data-food="Cheese Burger">Order</button>
+          </div>
+        </div>
+      </div>
+      <!-- CARD 4 -->
+      <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+        <div class="card h-100 shadow-sm border-danger">
+          <img src="https://cdn0.weddingwire.com/vendor/839035/3_2/960/jpg/1340220720504-FoodE0032.jpeg" class="card-img-top" alt="Salad">
+          <div class="card-body">
+            <h5 class="card-title text-danger">Healthy Salad</h5>
+            <p class="card-text">Fresh greens with cherry tomatoes, feta cheese, and olives.</p>
+            <span class="badge bg-danger">15% off</span>
+          </div>
+          <div class="card-footer d-flex justify-content-between align-items-center">
+            <span class="fw-bold text-danger">$5.99</span>
+            <button class="btn btn-danger btn-sm order-btn" data-food="Healthy Salad">Order</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD 5 -->
+      <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+        <div class="card h-100 shadow-sm border-danger">
+          <img src="https://www.healthyfood.com/wp-content/uploads/2017/03/20-healthy-work-lunches-youll-love-v2.jpg" class="card-img-top" alt="Pizza">
+          <div class="card-body">
+            <h5 class="card-title text-danger">Pepperoni Pizza</h5>
+            <p class="card-text">Hot pizza with pepperoni, mozzarella cheese, and tomato sauce.</p>
+            <span class="badge bg-danger">40% off</span>
+          </div>
+          <div class="card-footer d-flex justify-content-between align-items-center">
+            <span class="fw-bold text-danger">$8.49</span>
+            <button class="btn btn-danger btn-sm order-btn" data-food="Pepperoni Pizza">Order</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD 6 -->
+      <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+        <div class="card h-100 shadow-sm border-danger">
+          <img src="https://images.immediate.co.uk/production/volatile/sites/30/2020/08/quick-chicken-and-hummus-bowl-3863168.jpg" class="card-img-top" alt="Pizza">
+          <div class="card-body">
+            <h5 class="card-title text-danger">Dragon Sushi</h5>
+            <p class="card-text">Amazing dragon rolls with eel and avocado.</p>
+            <span class="badge bg-danger">35% off</span>
+          </div>
+          <div class="card-footer d-flex justify-content-between align-items-center">
+            <span class="fw-bold text-danger">$10.99</span>
+            <button class="btn btn-danger btn-sm order-btn" data-food="Dragon Sushi">Order</button>
+          </div>
+        </div>
+      </div>
+      <!-- CARD 7 -->
+      <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+        <div class="card h-100 shadow-sm border-danger">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSWnCgYZieqIR5CHLzE2SB_lhBwFSKNOFeAvkeFcGUBZx29feUjvKhAwTAo64C-1e0A0Hc&usqp=CAU" class="card-img-top" alt="Pizza">
+          <div class="card-body">
+            <h5 class="card-title text-danger">Vegan Bowl</h5>
+            <p class="card-text">Colorful vegan bowl with tofu, quinoa, and fresh veggies.</p>
+            <span class="badge bg-danger">10% off</span>
+          </div>
+          <div class="card-footer d-flex justify-content-between align-items-center">
+            <span class="fw-bold text-danger">$6.49</span>
+            <button class="btn btn-danger btn-sm order-btn" data-food="Vegan Bowl">Order</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD 8 -->
+      <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+        <div class="card h-100 shadow-sm border-danger">
+          <img src="https://www.keralatourism.org/_next/image/?url=http%3A%2F%2F127.0.0.1%2Fktadmin%2Fimg%2Fpages%2Fmobile%2Fkerala-food-1713604163_260c0902786907026184.webp&w=3840&q=75" class="card-img-top" alt="Pizza">
+          <div class="card-body">
+            <h5 class="card-title text-danger">Classic Cheeseburger</h5>
+            <p class="card-text">Grilled cheeseburger with lettuce and tomato.</p>
+            <span class="badge bg-danger">25% off</span>
+          </div>
+          <div class="card-footer d-flex justify-content-between align-items-center">
+            <span class="fw-bold text-danger">$7.99</span>
+            <button class="btn btn-danger btn-sm order-btn" data-food="Classic Cheeseburger">Order</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD 9 -->
+      <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+        <div class="card h-100 shadow-sm border-danger">
+          <img src="https://www.krazybutterfly.com/wp-content/uploads/2023/02/Idli.jpg" class="card-img-top" alt="Pizza">
+          <div class="card-body">
+            <h5 class="card-title text-danger">Chicken Tenders</h5>
+            <p class="card-text">Crispy chicken tenders with dipping sauce.</p>
+            <span class="badge bg-danger">20% off</span>
+          </div>
+          <div class="card-footer d-flex justify-content-between align-items-center">
+            <span class="fw-bold text-danger">$5.49</span>
+            <button class="btn btn-danger btn-sm order-btn" data-food="Chicken Tenders">Order</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD 10 -->
+      <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+        <div class="card h-100 shadow-sm border-danger">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQURI2B7MsooI1NoKqb_aXKKsPEFePyXvOjkbVhsUjqbshwL5RowkQHj5gYx-l-R6jlUnM&usqp=CAU" class="card-img-top" alt="Pizza">
+          <div class="card-body">
+            <h5 class="card-title text-danger">Pancakes</h5>
+            <p class="card-text">Fluffy pancakes with syrup and berries.</p>
+            <span class="badge bg-danger">15% off</span>
+          </div>
+          <div class="card-footer d-flex justify-content-between align-items-center">
+            <span class="fw-bold text-danger">$4.99</span>
+            <button class="btn btn-danger btn-sm order-btn" data-food="Pancakes">Order</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD 11 -->
+      <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+        <div class="card h-100 shadow-sm border-danger">
+          <img src="https://floweraura-blog-img.s3.ap-south-1.amazonaws.com/cake-blog-23/idli-vada-a-south-indian-staple.jpg" class="card-img-top" alt="Pizza">
+          <div class="card-body">
+            <h5 class="card-title text-danger">Salmon Fillet</h5>
+            <p class="card-text">Grilled salmon fillet with lemon and herbs.</p>
+            <span class="badge bg-danger">25% off</span>
+          </div>
+          <div class="card-footer d-flex justify-content-between align-items-center">
+            <span class="fw-bold text-danger">$12.49</span>
+            <button class="btn btn-danger btn-sm order-btn" data-food="Salmon Fillet">Order</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD 12 -->
+      <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+        <div class="card h-100 shadow-sm border-danger">
+          <img src="https://ichef.bbci.co.uk/food/ic/food_16x9_832/recipes/spicy_salmon_bite_rice_16300_16x9.jpg" class="card-img-top" alt="Pizza">
+          <div class="card-body">
+            <h5 class="card-title text-danger">Ice Cream Sundae</h5>
+            <p class="card-text">Vanilla ice cream with chocolate syrup and a cherry on top.</p>
+            <span class="badge bg-danger">10% off</span>
+          </div>
+          <div class="card-footer d-flex justify-content-between align-items-center">
+            <span class="fw-bold text-danger">$3.99</span>
+            <button class="btn btn-danger btn-sm order-btn" data-food="Ice Cream Sundae">Order</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-dark text-white text-center py-3">
+    &copy; 2025 MyPinkSite
+  </footer>
+
+  <!-- Bootstrap JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- footer -->
+     <!-- lest project for me -->
+      <div class="container bg-dark text-white py-4">
+  <div class="row">
+    <div class="col-md-3">
+      <h4 class="text-pink fw-bold">Monistore</h4>
+      <p class="text-light">
+        Browse & discover delicious cakes, drinks & food. Read customer reviews and enjoy the best treats.
+      </p>
+      <div class="d-flex gap-3 padding : 20px  pt-3 ps-2">
+        <i class="fa-brands fa-facebook text-pink"></i>
+        <i class="fa-brands fa-instagram text-pink"></i>
+        <i class="fa-brands fa-youtube text-pink"></i>
+        <i class="fa-brands fa-twitter text-pink"></i>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <h5 class="text-pink fw-bold">Quick Links</h5>
+      <ul class="list-unstyled">
+        <li><a class="text-decoration-none text-light" href="#">Home</a></li>
+        <li><a class="text-decoration-none text-light" href="#">Menu</a></li>
+        <li><a class="text-decoration-none text-light" href="#">About Us</a></li>
+        <li><a class="text-decoration-none text-light" href="#">Contact</a></li>
+      </ul>
+    </div>
+    <div class="col-md-3">
+      <h5 class="text-pink fw-bold">Help & Info</h5>
+      <ul class="list-unstyled">
+        <li><a class="text-decoration-none text-light" href="#">Track Order</a></li>
+        <li><a class="text-decoration-none text-light" href="#">Delivery & Policies</a></li>
+        <li><a class="text-decoration-none text-light" href="#">FAQs</a></li>
+      </ul>
+    </div>
+    <div class="col-md-3">
+      <h5 class="text-pink fw-bold">Contact</h5>
+      <p class="text-light">Have questions or sweet ideas?</p>
+      <p class="fw-bold text-white">youinfo@gmail.com</p>
+      <p class="text-light">Call us:</p>
+      <p class="fw-bold text-white">+55 111 222 333 44</p>
+    </div>
+  </div>
+</div>
+
+<!-- Footer Bottom -->
+<div class="container-fluid bg-black text-white py-3">
+  <hr class="border-light" />
+  <div class="d-flex justify-content-between flex-wrap text-light">
+    <div><h6>We Deliver With:</h6></div>
+    <div><h6>Payment Options:</h6></div>
+    <div><h6>© 2023 Monistore - Cake, Drink & Food.</h6></div>
+  </div>
+</div>
+  <!-- Custom JS -->
+  <script>
+    document.querySelectorAll('.order-btn').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var food = btn.getAttribute('data-food');
+        alert('You ordered: ' + food + '!');
+      });
+    });
+  </script>
+    <!-- Bootstrap JS -->
+    <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.3.1/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+  </body>
+</html>

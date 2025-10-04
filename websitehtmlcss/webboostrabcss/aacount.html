@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fromhatmlcss</title>
+    <!-- link css -->
+     <link rel="stylesheet" href="accout.css">
+  </head>
+  <body>
+    <main>
+      <!-- main -->
+      <form action ="#"methon="post">
+        <div class="box1">
+          <labal for="frist-name">frist name</labal>
+          <input
+            id="frist-name" placeholder="Enter your frsit name" type="text" required/><br>
+        </div><br>
+        <!-- last name -->
+        <div class="box2">
+          <label for="last-name">last name</label>
+          <input
+            id="last-name"
+            placeholder="Enter your last nama"
+            type="text"
+            required
+          />
+        </div><br>
+        <div class="">
+          <label for="email">Email</label>
+          <input
+            id="email"
+            placeholder="Enter your email"
+            type="email"
+            required
+          />
+        </div><br>
+        <div class="">
+          <label for="password">Password</label>
+          <input
+            id="password"
+            placeholder="Enter your password"
+            type="password"
+            required
+          /><br>
+        </div>
+        <br />
+        <div class="text_singin">
+          <button type="text"id="text_singin" ><b>Sing in</b></button>
+        </div><br>
+      </form>
+      <fieldset>
+        <legend>Provice</legend>
+        <!-- select -->
+        <select required name="provice" id="">
+        <option value="">Phnom Penh</option>
+        <option value="">Kampong Cham</option>
+        <option value="">Takeo</option>
+        <option value="">Pery Veng</option>
+        <option value="">Mondulkiri</option>
+        </select>
+      </fieldset>
+      <fieldset>
+        <legend></legend>
+        <!-- do homework -->
+         <input id="homework" type ="checkbox"/>
+         <label for="homework"></label>
+         <!-- do house work -->
+        <input id="homework" type ="checkbox"/>
+        <label for="homework">Do you housework</label>
+        <!-- cooking -->
+        <input id="cooking" type ="checkbox"/>
+        <label for="cooking">Do you want cooking ?</label>
+        <input id="box" type ="checkbox"/>
+        <label for="checkbox">Do you assiment</label>
+                <!-- redio -->
+      </fieldset>
+      <fieldset>
+        <legend>Do you want to skip class ?</legend>
+          <div>
+            <input type="radio" name="skip-class" />
+            <label for="yes">Yes</label>
+          </div>
+          <div>
+            <input type="radio" name="skip-class" />
+            <label for="no">No</label>
+          </div><br>
+      </fieldset><br>
+        <label>
+          <label id ="date">Enter your HDB</label>
+          <input id="date" type ="date"/>
+        </div><br><br>
+        <!-- file -->
+        <div>
+          <label id = "profile">Input  your Profile in </label>
+          <input id = "profile" type ="file" />
+        </div><br>
+      
+      </fieldset>
+    </main>
+  </body>
+</html>

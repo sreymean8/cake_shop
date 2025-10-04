@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Blue Sky Calculator</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+body {
+  background: linear-gradient(145deg, #87cefa, #b0e0e6);
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.calculator {
+  background: rgba(255, 255, 255, 0.25);
+  box-shadow: 0 8px 32px rgba(70, 130, 180, 0.6);
+  backdrop-filter: blur(12px);
+  border-radius: 20px;
+  padding: 20px;
+  width: 100%;
+  max-width: 360px;
+  border: 2px solid rgba(173, 216, 230, 0.6);
+}
+.display {
+  background: rgba(255, 255, 255, 0.4);
+  border-radius: 12px;
+  padding: 16px;
+  font-size: 28px;
+  color: #004080;
+  font-weight: bold;
+  text-align: right;
+  margin-bottom: 20px;
+  min-height: 60px;
+  overflow: hidden;
+  word-wrap: break-word;
+  box-shadow: inset 0 2px 6px rgba(70, 130, 180, 0.3);
+}
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+button {
+  padding: 18px;
+  border: none;
+  border-radius: 15px;
+  font-size: 18px;
+  background: #e6f7ff;
+  color: #004080;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 12px rgba(70, 130, 180, 0.4);
+  font-weight: 600;
+}
+button:hover {
+  background: #b3e0ff;
+  transform: scale(1.05);
+}
+.operator {
+  background: #4da6ff;
+  color: #fff;
+  font-weight: bold;
+}
+.equal {
+  background: #1e90ff;
+  color: #fff;
+  font-weight: bold;
+  box-shadow: 0 4px 12px rgba(0, 102, 204, 0.7);
+}
+.equal:hover {
+  background: #0073e6;
+}
+.clear {
+  background: #cceeff;
+  color: #ff3333;
+  font-weight: bold;
+}
+.clear:hover {
+  background: #99ddff;
+}
+@media (max-width: 400px) {
+  .display {
+    font-size: 24px;
+    padding: 14px;
+  }
+  button {
+    padding: 16px;
+    font-size: 16px;
+  }
+}
+</style>
+</head>
+<body>
+<div class="calculator">
+  <div class="display" id="display">0</div>
+  <div class="buttons">
+    <button class="clear" onclick="clearDisplay()">C</button>
+    <button onclick="appendValue('(')">(</button>
+    <button onclick="appendValue(')')">)</button>
+    <button class="operator" onclick="appendValue('/')">÷</button>
+    <button onclick="appendValue('7')">7</button>
+    <button onclick="appendValue('8')">8</button>
+    <button onclick="appendValue('9')">9</button>
+    <button class="operator" onclick="appendValue('*')">×</button>
+    <button onclick="appendValue('4')">4</button>
+    <button onclick="appendValue('5')">5</button>
+    <button onclick="appendValue('6')">6</button>
+    <button class="operator" onclick="appendValue('-')">−</button>
+    <button onclick="appendValue('1')">1</button>
+    <button onclick="appendValue('2')">2</button>
+    <button onclick="appendValue('3')">3</button>
+    <button class="operator" onclick="appendValue('+')">+</button>
+    <button onclick="appendValue('0')">0</button>
+    <button onclick="appendValue('.')">.</button>
+    <button class="equal" onclick="calculate()">=</button>
+  </div>
+</div>
+<script>
+const display = document.getElementById('display');
+function appendValue(value) {
+  if (display.innerText === '0' || display.innerText === 'Error') {
+    display.innerText = value;
+  } else {
+    display.innerText += value;
+  }
+}
+function clearDisplay() {
+  display.innerText = '0';
+}
+function calculate() {
+  try {
+    const result = eval(display.innerText.replace(/÷/g, '/').replace(/×/g, '*'));
+    display.innerText = result;
+  } catch (e) {
+    display.innerText = 'Error';
+  }
+}
+</script>
+</body>
+</html>

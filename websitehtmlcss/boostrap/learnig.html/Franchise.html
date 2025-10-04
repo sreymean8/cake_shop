@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Pink & Black Bootstrap Website</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Bootstrap 5 CDN only, no custom CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+</head>
+<body>
+
+  <!-- Pink Navbar -->
+  <nav class="navbar navbar-expand-lg bg-danger navbar-dark">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#">MyPinkSite</a>
+      <div>
+        <button class="btn btn-dark me-2">Login</button>
+        <button class="btn btn-light text-danger fw-bold">Sign Up</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <div class="container py-5 text-center">
+    <h1 class="display-4 fw-bold">Welcome to Pink & Black Website</h1>
+    <p class="lead mb-4">Bootstrap only. No custom CSS. Pink and black theme.</p>
+    <button class="btn btn-danger btn-lg me-2">Pink Button</button>
+    <button class="btn btn-dark btn-lg">Black Button</button>
+  </div>
+
+  <!-- Food Section -->
+  <div class="container pb-5">
+    <h2 class="fw-bold text-center mb-4">Popular Food Items</h2>
+    <div class="row g-4 justify-content-center">
+
+      <!-- Food Card 1 -->
+      <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+        <div class="card h-100 shadow-sm">
+          <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=400&q=80" class="card-img-top" alt="Spaghetti">
+          <div class="card-body">
+            <h5 class="card-title">Spaghetti Meatballs</h5>
+            <p class="card-text">Classic Italian pasta with rich tomato sauce and juicy meatballs.</p>
+            <span class="badge bg-danger">50% off</span>
+          </div>
+          <div class="card-footer d-flex justify-content-between align-items-center">
+            <span class="fw-bold">$6.99</span>
+            <button class="btn btn-dark btn-sm order-btn" data-food="Spaghetti Meatballs">Order</button>
+          </div>
+        </div>
+      </div>
+      <!-- Food Card 2 -->
+      <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+        <div class="card h-100 shadow-sm">
+          <img src="https://media.eventective.com/2076568_md.jpg" class="card-img-top" alt="Sushi">
+          <div class="card-body">
+            <h5 class="card-title">Sushi Platter</h5>
+            <p class="card-text">Fresh sushi rolls with salmon, tuna, and avocado.</p>
+            <span class="badge bg-danger">30% off</span>
+          </div>
+          <div class="card-footer d-flex justify-content-between align-items-center">
+            <span class="fw-bold">$9.99</span>
+            <button class="btn btn-dark btn-sm order-btn" data-food="Sushi Platter">Order</button>
+          </div>
+        </div>
+      </div>
+      <!-- Food Card 3 -->
+      <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+        <div class="card h-100 shadow-sm">
+          <img src="https://images.bridebook.com/weddingsuppliers/catering/bb7XpKyWV8/Caramelisedredonionandbrietart.jpg?auto=format%2Ccompress&ch=DPR%2CSave-Data&cs=srgb&dpr=2&crop=faces&fit=crop&w=400&h=286" class="card-img-top" alt="Burger">
+          <div class="card-body">
+            <h5 class="card-title">Cheese Burger</h5>
+            <p class="card-text">Juicy beef burger with cheddar cheese and fresh veggies.</p>
+            <span class="badge bg-danger">20% off</span>
+          </div>
+          <div class="card-footer d-flex justify-content-between align-items-center">
+            <span class="fw-bold">$7.49</span>
+            <button class="btn btn-dark btn-sm order-btn" data-food="Cheese Burger">Order</button>
+          </div>
+        </div>
+      </div>
+      <!-- Food Card 4 -->
+      <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+        <div class="card h-100 shadow-sm">
+          <img src="https://cdn0.weddingwire.com/vendor/839035/3_2/960/jpg/1340220720504-FoodE0032.jpeg" class="card-img-top" alt="Salad">
+          <div class="card-body">
+            <h5 class="card-title">Healthy Salad</h5>
+            <p class="card-text">Fresh greens with cherry tomatoes, feta cheese, and olives.</p>
+            <span class="badge bg-danger">15% off</span>
+          </div>
+          <div class="card-footer d-flex justify-content-between align-items-center">
+            <span class="fw-bold">$5.99</span>
+            <button class="btn btn-dark btn-sm order-btn" data-food="Healthy Salad">Order</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-dark text-white text-center py-3">
+    &copy; 2025 MyPinkSite
+  </footer>
+
+  <!-- Bootstrap JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Custom JS -->
+  <script>
+    document.querySelectorAll('.order-btn').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var food = btn.getAttribute('data-food');
+        alert('You ordered: ' + food + '!');
+      });
+    });
+  </script>
+</body>
+</html>

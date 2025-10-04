@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Project for Istans</title>
+    <!-- Tailwind CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <!-- Flowbite -->
+    <link href="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.css" rel="stylesheet" />
+    <!-- Icon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body class="bg-gray-50 h-screen flex flex-col">
+    <main class="max-w-4xl mx-auto flex-grow flex flex-col justify-center items-center">
+        <div class="grid grid-rows-12 grid-flow-col">
+            <!-- img1 -->
+            <div class="row-span-1 col-span-2 p-5">
+                <img class="object-cover rounded-lg" 
+                     src="https://i.pinimg.com/736x/42/40/fd/4240fd8fa4a6d1fda800884696bdf14e.jpg" 
+                     alt="Tall image on the left side">
+            </div>
+            <!-- img2 -->
+            <div class="row-span-3">
+                <img class="object-cover rounded-lg p-5"
+                     src="https://i.pinimg.com/1200x/44/2a/cc/442accc53f2d79263bc474b63299235e.jpg" 
+                     alt="Wide image on the top right">
+                <!-- img3 -->
+                <img class="object-cover rounded-lg p-5"
+                     src="https://i.pinimg.com/1200x/13/b9/fa/13b9fac4e425bd01feaaf9e0aaec5514.jpg" 
+                     alt="Large image on the bottom right">                   
+            </div>      
+        </div>
+        <p class="p-5 text-bold mt-6 text-center">Foreign institutions and collectors are returning artifacts with deep spiritual meaning for Cambodians.
+        Where and how to display them remain open questions.
+        </p>
+        <div class="flex flex-wrap gap-4 p-5">
+          <button type="button" class="px-3 py-2 text-sm font-medium text-center inline-flex items-center text-white bg-black border-black rounded-full hover:bg-white-800 focus:ring-4 focus:outline-none focus:ring-black dark:bg-black-600 dark:hover:bg-black-700 dark:focus:ring-black-800">
+                Museums
+            </button>
+            <button type="button" class="px-3 py-2 text-sm font-medium text-center inline-flex items-center text-white bg-black border-black rounded-full hover:bg-white-800 focus:ring-4 focus:outline-none focus:ring-black dark:bg-black-600 dark:hover:bg-black-700 dark:focus:ring-black-800">
+                Art
+            </button>
+            <button type="button" class="px-3 py-2 text-sm font-medium text-center inline-flex items-center text-white bg-black border-black rounded-full hover:bg-white-800 focus:ring-4 focus:outline-none focus:ring-black dark:bg-black-600 dark:hover:bg-black-700 dark:focus:ring-black-800">
+                Colonialism
+            </button>
+            <button type="button" class="px-3 py-2 text-sm font-medium text-center inline-flex items-center text-white bg-black border-black rounded-full hover:bg-white-800 focus:ring-4 focus:outline-none focus:ring-black dark:bg-black-600 dark:hover:bg-black-700 dark:focus:ring-black-800">
+                Travel
+            </button>
+            <button type="button" class="px-3 py-2 text-sm font-medium text-center inline-flex items-center text-white bg-black border-black rounded-full hover:bg-white-800 focus:ring-4 focus:outline-none focus:ring-black dark:bg-black-600 dark:hover:bg-black-700 dark:focus:ring-black-800">
+                TravelTips
+            </button>
+            <div class="flex ">
+                <div class="hover:text-red-400 text-lg p-3  items-center  ">
+                    <i class="fa-solid fa-thumbs-up"></i>
+                </div>
+                <div class="hover:text-red-400 text-lg p-3 ">
+                    <i class="fa-solid fa-heart"></i>
+                </div>
+                 <div class="hover:text-red-400 text-lg p-3  ">
+                    <i class="fa-solid fa-download"></i>
+                </div>
+            </div>
+        </div>   
+    </main> 
+<div class="bg-yellow-50 min-h-screen">
+  <div class="max-w-4xl mx-auto p-4">
+    <abbr class="font-medium text-2xl p-3 text-yellow-700 border-4 border-yellow-200 flex items-center mb-4" title="Location">
+      National Museum of Cambodia
+      <i class="fa-solid fa-building-columns text-1xl ml-2"></i>
+    </abbr>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <!-- Map Column -->
+      <div class="bg-yellow-800 rounded-lg flex items-center justify-center p-4">
+        <iframe 
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3908.804696468291!2d104.92657147481727!3d11.565854288635045!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3109514824227a9d%3A0xb8be437d2b4aa725!2sNational%20Museum%20of%20Cambodia!5e0!3m2!1sen!2skh!4v1752852644787!5m2!1sen!2skh" 
+          class="w-full h-64 md:h-96 rounded"
+          style="border:0;" 
+          allowfullscreen="" 
+          loading="lazy" 
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+      <!-- Info Column -->
+      <div class="bg-yellow-100 rounded-lg flex flex-col justify-between p-6">
+        <div>
+          <h2 class="text-2xl font-bold text-yellow-900 mb-4">Angkor National Museum</h2>
+          <p class="text-yellow-700 text-base mb-8">
+            Angkor National Museum is an archaeological museum in Siem Reap, Cambodia. It is dedicated to the collection, preservation, and presentation of Angkorian artifacts, and provides information and education about the art and culture of Khmer civilization.
+          </p>
+        </div>
+        <div class="w-full flex justify-center">
+          <a href="https://goo.gl/maps/6JsFZpENkQb7qQsx7" target="_blank" rel="noopener" 
+             class="bg-yellow-900 text-yellow-100 font-bold py-3 px-6 rounded-lg shadow-lg transition hover:bg-yellow-400 hover:text-white duration-200 text-lg text-center">
+            View on Google Maps
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="bg-yellow-50 min-h-screen">
+  <div class="max-w-4xl mx-auto p-4">
+    <abbr class="font-medium text-2xl p-3 text-yellow-700 border-4 border-yellow-200 flex items-center mb-4" title="Location">Battambang National Museum
+      <i class="fa-solid fa-building-columns text-1xl ml-2"></i>
+    </abbr>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <!-- Map Column -->
+      <div class="bg-yellow-800 rounded-lg flex items-center justify-center p-4">
+        <iframe 
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4734.824953652589!2d103.19603230984379!3d13.094875628409849!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31054992c3ad902f%3A0x9ad4b6a0dc9e7405!2sNational%20Museum!5e0!3m2!1sen!2skh!4v1752920354473!5m2!1sen!2skh" 
+          class="w-full h-64 md:h-96 rounded"
+          style="border:0;" 
+          allowfullscreen="" 
+          loading="lazy" 
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+      <!-- Info Column -->
+      <div class="bg-yellow-100 rounded-lg flex flex-col justify-between p-6">
+        <div>
+          <h2 class="text-2xl font-bold text-yellow-900 mb-4">National Museum</h2>
+          <p class="text-yellow-700 text-base mb-8">
+            The National Museum is a cultural and historical attraction, preserving and showcasing artifacts that represent Cambodia's rich heritage. Visit to explore the history, art, and unique stories of the region.
+          </p>
+        </div>
+        <div class="w-full flex justify-center">
+          <a href="https://goo.gl/maps/3xD9XkXqGkvs2tP47" target="_blank" rel="noopener" 
+             class="bg-yellow-900 text-yellow-100 font-bold py-3 px-6 rounded-lg shadow-lg transition bg-yellow-500 hover:text-white duration-200 text-lg text-center">
+            View on Google Maps
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="bg-yellow-50 min-h-screen">
+  <div class="max-w-4xl mx-auto p-4">
+    <abbr class="font-medium text-2xl p-3 text-yellow-700 border-4 border-yellow-200 flex items-center mb-4" title="Location">
+      Angkor National Museum
+      <i class="fa-solid fa-building-columns text-1xl ml-2"></i>
+    </abbr>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <!-- Map Column -->
+      <div class="bg-yellow-800 rounded-lg flex items-center justify-center p-4">
+        <iframe 
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3881.739837250499!2d103.85754457484862!3d13.36644648698644!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3110170ccc06c39f%3A0x9f46043c5565afe3!2sAngkor%20National%20Museum!5e0!3m2!1sen!2skh!4v1752920536154!5m2!1sen!2skh" 
+          class="w-full h-64 md:h-96 rounded"
+          style="border:0;" 
+          allowfullscreen="" 
+          loading="lazy" 
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+      <!-- Info Column -->
+      <div class="bg-yellow-100 rounded-lg flex flex-col justify-between p-6">
+        <div>
+          <h2 class="text-2xl font-bold text-yellow-900 mb-4">Angkor National Museum</h2>
+          <p class="text-yellow-700 text-base mb-8">
+            Angkor National Museum is an archaeological museum in Siem Reap, Cambodia. It is dedicated to the collection, preservation, and presentation of Angkorian artifacts, and provides information and education about the art and culture of Khmer civilization.
+          </p>
+        </div>
+        <div class="w-full flex justify-center">
+          <a href="https://goo.gl/maps/Ln6U7o9cEhHvqLZaA" target="_blank" rel="noopener" 
+             class="bg-yellow-900 text-yellow-100 font-bold py-3 px-6 rounded-lg shadow-lg transition bg-yellow-500 hover:text-white duration-200 text-lg text-center">
+            View on Google Maps
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="bg-yellow-50 min-h-screen">
+  <div class="max-w-4xl mx-auto p-4">
+    <abbr class="font-medium text-2xl p-3 text-yellow-700 border-4 border-yellow-200 flex items-center mb-4" title="Location">
+      Cambodia Landmine Museum
+      <i class="fa-solid fa-building-columns text-1xl ml-2"></i>
+    </abbr>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <!-- Map Column -->
+      <div class="bg-yellow-800 rounded-lg flex items-center justify-center p-4">
+        <iframe 
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1990638.0905704028!2d103.0912741269334!3d12.974089115018964!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31104069a63b3f0f%3A0xac29aa0aa3bc180e!2sCambodia%20Landmine%20Museum!5e0!3m2!1sen!2skh!4v1752921473570!5m2!1sen!2skh" 
+          class="w-full h-64 md:h-96 rounded"
+          style="border:0;" 
+          allowfullscreen="" 
+          loading="lazy" 
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+      <!-- Info Column -->
+      <div class="bg-yellow-100 rounded-lg flex flex-col justify-between p-6">
+        <div>
+          <h2 class="text-2xl font-bold text-yellow-900 mb-4">Cambodia Landmine Museum</h2>
+          <p class="text-yellow-700 text-base mb-8">
+            The Cambodia Landmine Museum educates visitors about the dangers of landmines and tells the story of their impact on Cambodia’s people and landscape. The museum displays deactivated mines and unexploded ordnance, and supports ongoing demining and victim assistance efforts.
+          </p>
+        </div>
+        <div class="w-full flex justify-center">
+          <a href="https://goo.gl/maps/4pP8jJ7jQmF2" target="_blank" rel="noopener" 
+             class="bg-yellow-900 text-yellow-100 font-bold py-3 px-6 rounded-lg shadow-lg transition bg-yellow-500 hover:text-white duration-200 text-lg text-center">
+            View on Google Maps
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    <script src="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.js"></script>
+</body>
+</html>

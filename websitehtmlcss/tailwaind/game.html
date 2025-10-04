@@ -1,0 +1,239 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CrazyGames Style Navbar</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Montserrat:700,400&display=swap">
+  <!-- link tailwind -->
+   
+  <style>
+    :root {
+      --bg-dark: #24223d;
+      --bg-sidebar: #181626;
+      --text-light: #fff;
+      --text-muted: #bdbac9;
+      --accent: #a47fff;
+      --sidebar-width: 230px;
+      --hover-bg: #282645;
+      --icon-size: 22px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Montserrat', Arial, sans-serif;
+      background: #16151c;
+      color: var(--text-light);
+      min-height: 100vh;
+      display: flex;
+    }
+    .sidebar {
+      width: var(--sidebar-width);
+      background: var(--bg-sidebar);
+      padding: 1.5rem 0.5rem 1rem 0.5rem;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      position: fixed;
+      left: 0;
+      top: 0;
+      z-index: 100;
+      overflow-y: auto;
+    }
+    .sidebar .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 2rem;
+      padding-left: 1rem;
+    }
+    .sidebar .logo img {
+      width: 32px;
+      height: 32px;
+    }
+    .sidebar .logo span {
+      font-weight: 700;
+      font-size: 1.4rem;
+      letter-spacing: 1px;
+      color: var(--text-light);
+    }
+    .sidebar nav {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+    .sidebar nav a {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      padding: 0.9rem 1rem;
+      border-radius: 10px;
+      font-size: 1.05rem;
+      transition: background 0.2s, color 0.2s;
+    }
+    .sidebar nav a.active,
+    .sidebar nav a:hover {
+      background: var(--hover-bg);
+      color: var(--accent);
+    }
+    .sidebar nav a .icon {
+      width: var(--icon-size);
+      height: var(--icon-size);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+    }
+    .mainbar {
+      margin-left: var(--sidebar-width);
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      background: #16151c;
+    }
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-dark);
+      padding: 0.7rem 2rem;
+      height: 60px;
+    }
+    .searchbar {
+      flex: 1;
+      margin: 0 1.5rem;
+      max-width: 350px;
+      position: relative;
+    }
+    .searchbar input {
+      width: 100%;
+      padding: 0.6rem 2.2rem 0.6rem 1rem;
+      border-radius: 8px;
+      border: none;
+      background: #26243b;
+      color: var(--text-light);
+      font-size: 1rem;
+      outline: none;
+    }
+    .searchbar .icon {
+      position: absolute;
+      right: 0.8rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #888;
+      font-size: 1.2rem;
+      pointer-events: none;
+    }
+    .navbar .nav-icons {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+    }
+    .navbar .nav-icons .icon {
+      font-size: 1.5rem;
+      color: var(--text-light);
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+    .navbar .nav-icons .icon:hover {
+      color: var(--accent);
+    }
+    .navbar .profile {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #4cd5ee;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-left: 0.5rem;
+    }
+    .navbar .profile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    /* Responsive */
+    @media (max-width: 900px) {
+      .mainbar { margin-left: 0; }
+      .sidebar { position: absolute; left: -260px; transition: left 0.3s; }
+      .sidebar.open { left: 0; }
+      .sidebar-toggle {
+        display: inline-block;
+        margin-right: 1rem;
+        font-size: 2rem;
+        color: var(--text-light);
+        cursor: pointer;
+      }
+    }
+
+@media (max-width: 650px) {
+      .searchbar { display: none; }
+      .navbar { padding: 0.7rem 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <div class="logo">
+      <img src="https://www.tenstickers.in/webp/sticker/large/gaming-rock-joystick-video-game-sticker-34755.webp" alt="Logo">
+      <span>crazy<br>games</span>
+    </div>
+    <nav>
+      <a href="#" class="active"><span class="icon">🏠</span>Home</a>
+      <a href="#"><span class="icon">🕹</span>Recently played</a>
+      <a href="#"><span class="icon">🆕</span>New</a>
+      <a href="#"><span class="icon">🔥</span>Trending now</a>
+      <a href="#"><span class="icon">🔄</span>Updated</a>
+      <a href="#"><span class="icon">🌟</span>Originals</a>
+      <a href="#"><span class="icon">🤝</span>Multiplayer</a>
+      <hr style="border:0; border-top:1px solid #26243b; margin:10px 0;">
+      <a href="#"><span class="icon">👥</span>2 Player</a>
+      <a href="#"><span class="icon">⚔️</span>Action</a>
+      <a href="#"><span class="icon">🏞</span>Adventure</a>
+      <a href="#"><span class="icon">🏀</span>Basketball</a>
+      <a href="#"><span class="icon">💄</span>Beauty</a>
+      <a href="#"><span class="icon">🚴</span>Bike</a>
+      <a href="#"><span class="icon">🚗</span>Car</a>
+      <a href="#"><span class="icon">🎲</span>Casual</a>
+      <a href="#"><span class="icon">🖱</span>Clicker</a>
+      <a href="#"><span class="icon">🎮</span>Controller</a>
+    </nav>
+  </aside>
+  <section class="mainbar">
+    <header class="navbar">
+      <span class="sidebar-toggle" id="sidebarToggle">&#9776;</span>
+      <div class="searchbar">
+        <input type="text" placeholder="Search">
+        <span class="icon">🔍</span>
+      </div>
+      <div class="nav-icons">
+        <span class="icon">👤</span>
+        <span class="icon">👥</span>
+        <span class="icon">❤️</span>
+        <div class="profile">
+          <img src="https://i.pravatar.cc/300?img=13" alt="Profile">
+        </div>
+      </div>
+    </header>
+    <main style="padding:2rem;">
+      <!-- Main content here -->
+      <h2>Welcome to CrazyGames Navbar Clone!</h2>
+      <p>Add your main content here...</p>
+    </main>
+  </section>
+  <script>
+    // Mobile sidebar toggle
+    const sidebar = document.getElementById('sidebar');
+    const sidebarToggle = document.getElementById('sidebarToggle');
+    sidebarToggle.addEventListener('click', function() {
+      sidebar.classList.toggle('open');
+    });
+  </script>
+</body>
+</html>

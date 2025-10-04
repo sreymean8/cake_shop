@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Coffee</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <!-- link animation in css -->
+     <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+  <style>
+    body {
+      background-color:rgb(231, 219, 204);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <!-- Navbar -->
+  <nav class="flex items-center justify-between flex-wrap bg-gradient-to-r from-amber-900 bg-amber-100 p-6 shadow-lg sticky top-0 z-50">
+    <!-- Logo -->
+    <div class="flex items-center space-x-3 text-white">
+      <svg class="w-10 h-10 text-purple-300" fill="currentColor" viewBox="0 0 54 54" aria-hidden="true">
+        <circle cx="27" cy="27" r="24" fill="#A78BFA"/>
+        <text x="50%" y="60%" text-anchor="middle" fill="#fff" font-size="18" font-family="Arial" dy=".3em">JM</text>
+      </svg>
+      <span class="text-2xl lg:text-3xl font-extrabold tracking-widest">Jewelry Meanly</span>
+    </div>
+    <!-- Mobile Menu Button -->
+    <div class="lg:hidden">
+      <button id="nav-toggle" aria-label="Open main menu" class="text-white focus:outline-none">
+        <i class="fas fa-bars text-2xl"></i>
+      </button>
+    </div>
+    <!-- Navigation Links -->
+    <div id="nav-menu" class="hidden lg:flex flex-col lg:flex-row items-center w-full lg:w-auto mt-4 lg:mt-0 gap-4 lg:gap-8 text-xl text-white transition-all duration-300 bg-gradient-to-r from-purple-900 to-blue-900 lg:bg-none p-4 lg:p-0 absolute lg:static top-20 left-0 right-0 z-40 lg:z-auto">
+      <a href="#" class="hover:text-purple-300">Game</a>
+      <a href="#" class="hover:text-purple-300">Meme Generator</a>
+      <a href="#" class="hover:text-purple-300">Movie & Music</a>
+      <a href="#" class="hover:text-purple-300">📸 Photo Gallery</a>
+      <a href="#" class="hover:text-purple-300">🎤 Karaoke</a>
+      <a href="#" class="hover:text-purple-300">🛠️ Technologies</a>
+      <a href="#" class="hover:text-purple-300">All</a>
+      <a href="#" class="bg-purple-300 text-purple-900 px-4 py-2 rounded hover:bg-purple-200 transition font-semibold ml-0 lg:ml-4">Download</a>
+      <!-- Search Box -->
+      <input type="search" placeholder="Search" class="px-4 py-2 rounded text-black w-40 focus:outline-none focus:ring-2 focus:ring-purple-400 mt-2 lg:mt-0" aria-label="Search">
+      <!-- Icons -->
+      <div class="flex items-center gap-4 text-2xl mt-2 lg:mt-0">
+        <i class="fa-regular fa-heart hover:text-purple-300 cursor-pointer"></i>
+        <i class="fa-solid fa-thumbs-up hover:text-purple-300 cursor-pointer"></i>
+        <i class="fa-regular fa-download hover:text-purple-300 cursor-pointer"></i>
+      </div>
+    </div>
+  </nav>
+  <!-- Main Content -->
+  <main class="flex-1">
+    <div class="flex flex-col lg:flex-row items-center justify-center gap-8 py-10">
+      <img src="https://www.spectrumhealth.ie/wp-content/uploads/2017/11/steamingcupofcoffeewithspiltcoffeebeans.jpg.webp" alt="Gaming Template Preview" class="max-w-full w-[700px] h-auto rounded-lg shadow-2xl border-4 border-purple-900">
+      <div class="flex flex-col items-center">
+        <p class="font-serif text-6xl lg:text-7xl text-blue-400 font-extrabold mb-8">drink coffee</p>
+        <a href="#" class="bg-blue-500 text-white font-bold py-4 px-12 rounded-full shadow-lg text-2xl hover:bg-blue-800 transition">Let's drink </a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Cookie Banner -->
+  <div id="cookie-banner" class="fixed bottom-0 left-0 w-full z-50 flex justify-center px-4 transition-all">
+    <div class="bg-gray-900 text-white rounded-lg shadow-lg px-6 py-4 mb-6 max-w-2xl w-full flex flex-col md:flex-row md:items-center md:justify-between gap-4 border border-blue-800">
+      <div>
+        <p class="font-serif text-lg">Cookies on this site☕🍵</p>
+        <p class="text-gray-300 text-sm">Caffeine improves alertness and enhances..<br>
+         so that you can easily learn and absorb new information. This can be helpful during a long </p>
+      </div>
+      <div class="flex gap-2 flex-wrap">
+        <button class="bg-blue-500 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded transition" aria-label="Accept optional cookies" onclick="hideCookieBanner()">
+          
+        </button>
+        <button class="bg-transparent hover:bg-blue-700 text-blue-400 font-semibold py-2 px-4 border border-blue-500 hover:border-transparent rounded transition" aria-label="Reject optional cookies" onclick="hideCookieBanner()">
+          Reject optional cookies
+        </button>
+      </div>
+    </div>
+  </div>
+<!-- YouTube Videos Updated -->
+<div class="bg-black-100 m-0 p-0 font-sans text-xs">
+  <div class="flex flex-wrap justify-center items-start gap-1 py-1">
+    
+    <!-- Video 1 -->
+    <div class="bg-purple-500 rounded shadow w-[92vw] max-w-xs p-0.5">
+      <iframe class="rounded w-full aspect-video" 
+        src="https://www.youtube.com/embed/sYwC7lhccis?si=5juyDB9gRuzOrmeV&start=1" 
+        title="YouTube video player" allowfullscreen></iframe>
+    </div>
+
+    <!-- Video 2 -->
+    <div class="bg-purple-500 rounded shadow w-[92vw] max-w-xs p-0.5">
+      <iframe class="rounded w-full aspect-video" 
+        src="https://www.youtube.com/embed/kyYAujZRK_Y?si=Mz9kQjbeLvVInhO1&start=1" 
+        title="YouTube video player" allowfullscreen></iframe>
+    </div>
+
+    <!-- Video 3 -->
+    <div class="bg-purple-500 rounded shadow w-[92vw] max-w-xs p-0.5">
+      <iframe class="rounded w-full aspect-video" 
+        src="https://www.youtube.com/embed/ihJYJqY6P0k?si=I5NA892buCq4p654&start=1" 
+        title="YouTube video player" allowfullscreen></iframe>
+    </div>
+
+    <!-- Video 4 -->
+    <div class="bg-purple-500 rounded shadow w-[92vw] max-w-xs p-0.5">
+      <iframe class="rounded w-full aspect-video" 
+        src="https://www.youtube.com/embed/-XYhbQQTNpg?si=duMy1LR_zVFdBY0p&start=1" 
+        title="YouTube video player" allowfullscreen></iframe>
+    </div>
+
+  </div>
+</div>
+
+  <!-- YouTube Videos 2 -->
+<div class="bg-black-100 m-0 p-0 font-sans text-xs">
+  <div class="flex flex-wrap justify-center items-start gap-1 py-1">
+    <div class="bg-purple-500 rounded shadow w-[92vw] max-w-xs p-0.5">
+      <iframe class="rounded w-full aspect-video" src="https://www.youtube.com/embed/lgvjUfGaHFI?si=oQvmblqz4niB1Szq" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="bg-purple-500 rounded shadow w-[92vw] max-w-xs p-0.5">
+      <iframe class="rounded w-full aspect-video" src="https://www.youtube.com/embed/riyz2fPiFnE?si=F70kiHg70PRsGyrQ" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="bg-purple-500 rounded shadow w-[92vw] max-w-xs p-0.5">
+      <iframe class="rounded w-full aspect-video" src="https://www.youtube.com/embed/drXRdTuirCo?si=HA4_dRgSa_1no86U" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="bg-purple-500 rounded shadow w-[92vw] max-w-xs p-0.5">
+      <iframe class="rounded w-full aspect-video" src="https://www.youtube.com/embed/zbDfmYAseOE?si=DI2tO6-j5DbaDStB" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+  </div>
+</div>
+
+ <!-- icon make -->
+      <!-- data-aos=fade-up    data-aos-delay=500     data-aos-duration=1000 -->
+       <!-- intantion for dark it in code -->
+  <div class="max-w-sm w-full lg:max-w-full lg:flex">
+  <div class="h-48 lg:h-auto lg:w-48 flex-none bg-cover rounded-t lg:rounded-t-none lg:rounded-l text-center overflow-hidden" style="background-image: url('/img/card-left.jpg')" title="Woman holding a mug">
+  </div>
+  <div class="border-r border-b border-l border-purple-400 lg:border-l-0 lg:border-t lg:border-gray-400 bg-w  rounded-b lg:rounded-b-none lg:rounded-r p-4 flex flex-col justify-between leading-normal">
+    <div class="mb-8">
+      <p class="text-sm text-purple-900  flex items-center">
+        <svg class="fill-current text-purple-900  w-3 h-3 mr-2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
+          <path d="M4 8V6a6 6 0 1 1 12 0v2h1a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2v-8c0-1.1.9-2 2-2h1zm5 6.73V17h2v-2.27a2 2 0 1 0-2 0zM7 6v2h6V6a3 3 0 0 0-6 0z" />
+        </svg>
+        Members only
+      </p>
+      <div class="text-purple-900 font-bold text-xl mb-2">Do you want money by play game ! Please ! weclome </div>
+      <p class="text-purple-900  text-base">AI Overvie A gaming website can refer to a website dedicated to video games, providing information, news, reviews, and even allowing players to play games directly in their web browser. These websites can range from simple pages displaying game information to complex platforms for online gaming and community interaction..</p>
+    </div>
+    <div class="flex items-center">
+      <img class="w-10 h-10 rounded-full mr-4" src="data:image/jpeg;base64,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" alt="Avatar of Jonathan Reinink">
+      <div class="text-sm">
+        <p class="text-gray-900 leading-none">Jonathan Reinink</p>
+        <p class="text-gray-600">Aug 18</p>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- card in code -->
+ <div class="mx-auto max-w-md overflow-hidden rounded-xl bg-white shadow-md md:max-w-2xl mt-4">
+ 
+  <div class="md:flex">
+    <div class="md:shrink-0">
+      <img
+        class="h-60 w-full object-cover md:h-full md:w-60"
+        src="https://media.istockphoto.com/id/1349220651/photo/beautiful-daisy-floer-blooming-in-the-park-during-sunlight-of-summer-day.jpg?s=612x612&w=0&k=20&c=f5bfjwt_zTPhewb5BHxgtttBYXIsjK54GMgQwjY2Jfo="
+        alt="Modern building architecture"
+      />
+    </div>
+    <div class="p-8">
+      <div class="text-sm font-semibold tracking-wide text-indigo-500 uppercase">Company retreats</div>
+      <a href="#" class="mt-1 block text-lg leading-tight font-medium text-black hover:underline">
+        Incredible accommodation for your team
+      </a>
+      <i class="mt-2 text-gray-500">
+        Looking to take your team away on a retreat to enjoy awesome food and take in some sunshine? We have a list of
+        places to do just that.
+      </i>
+    </div>
+  </div>
+  <button class="bg-sky-500 hover:bg-sky-700 text-center ">Save game</button>
+
+</div>
+<svg class="size-7 animate-bounce bg-red-300 text-center hover:bg-sky-700 w-6 h-8 ">Hello Gramer
+  <!-- ... -->
+</svg>
+  <!-- Photo -->
+   <iframe name="goog_topics_frame" src="https://securepubads.g.doubleclick.net/static/topics/topics_frame.html" style="display: none;"></iframe>
+</body>
+
+  <!-- AOS JS file -->
+<script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+
+<!-- Your custom scripts -->
+<script>
+  // Initialize AOS
+  AOS.init();
+
+  // Mobile nav toggle
+  document.getElementById('nav-toggle').onclick = function () {
+    document.getElementById('nav-menu').classList.toggle('hidden');
+  };
+
+  // Cookie banner dismiss
+  function hideCookieBanner() {
+    document.getElementById('cookie-banner').style.display = 'none';
+  }
+
+  // Close nav menu on link click (mobile)
+  document.querySelectorAll('#nav-menu a').forEach(link => {
+    link.addEventListener('click', () => {
+      if (window.innerWidth < 1024) {
+        document.getElementById('nav-menu').classList.add('hidden');
+      }
+    });
+  });
+
+  // Close nav menu on outside click (mobile)
+  document.addEventListener('click', function (e) {
+    const menu = document.getElementById('nav-menu');
+    const toggle = document.getElementById('nav-toggle');
+    if (
+      window.innerWidth < 1024 &&
+      !menu.classList.contains('hidden') &&
+      !menu.contains(e.target) &&
+      !toggle.contains(e.target)
+    ) {
+      menu.classList.add('hidden');
+    }
+  });
+</script>
+
+</html>
